@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotoPulse | Rider Community & Reviews</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar" aria-label="Main Navigation">
+            <a href="index.html" class="logo">MOTO<span>PULSE</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="reviews.html">Bikes & Gear Reviews</a></li>
+                <li><a href="community.html" class="active">Rider Community</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1 class="section-title">Rider <span>Community Wall</span></h1>
+        <p style="color: var(--text-muted); margin-bottom: 25px;">Upload a photo of your motorcycle or riding gear and share your personal review with fellow riders.</p>
+
+        <div class="community-layout">
+            <!-- Left: Interactive Submission Form -->
+            <section class="form-box">
+                <h2 style="margin-bottom: 15px; font-size: 22px;">Post Your Review</h2>
+                <form id="reviewForm">
+                    <div class="form-group">
+                        <label for="riderName">Your Name:</label>
+                        <input type="text" id="riderName" placeholder="e.g., Talha" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gearTitle">Motorcycle or Gear Model:</label>
+                        <input type="text" id="gearTitle" placeholder="e.g., Honda CBR1000RR / HJC RPHA 11" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rating">Rating:</label>
+                        <select id="rating">
+                            <option value="★★★★★ (5/5)">★★★★★ (5/5 - Masterpiece)</option>
+                            <option value="★★★★☆ (4/5)">★★★★☆ (4/5 - Great)</option>
+                            <option value="★★★☆☆ (3/5)">★★★☆☆ (3/5 - Average)</option>
+                            <option value="★★☆☆☆ (2/5)">★★☆☆☆ (2/5 - Below Average)</option>
+                            <option value="★☆☆☆☆ (1/5)">★☆☆☆☆ (1/5 - Poor)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="photoUpload">Upload Photo (Bike or Gear):</label>
+                        <input type="file" id="photoUpload" accept="image/*">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reviewText">Your Review:</label>
+                        <textarea id="reviewText" placeholder="Share your riding experience, comfort, noise levels, or handling..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn" style="width: 100%;">Publish Review</button>
+                </form>
+            </section>
+
+            <!-- Right: Live Community Feed -->
+            <section>
+                <h2 style="margin-bottom: 15px; font-size: 22px;">Latest Rider Posts</h2>
+                <div class="feed-list" id="feedList">
+                    <!-- Posts will be rendered here by JavaScript -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 MotoPulse — Designed by Talha | Contact: talhaseniz619@gmail.com</p>
+    </footer>
+
+    <script>
+        const defaultPosts = [
+            {
+                name: "Talha",
+                title: "Honda CBR1000RR & HJC RPHA 11 Combo",
+                rating: "★★★★★ (5/5)",
+                text: "Paired my CBR1000RR with the HJC RPHA 11 Pro this season. High-speed stability and ventilation at highway speeds are unbeatable.",
+                image: "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=600&q=80",
+                date: "December 2026"
+            },
+            {
+                name: "Mert K.",
+                title: "Dainese Racing 4 Leather Jacket",
+                rating: "★★★★★ (5/5)",
+                text: "Fits like a second skin after a few rides. The aluminum shoulder plates and chest ventilation zippers make it ideal for spirited weekend rides.",
+                image: "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=600&q=80",
+                date: "December 2026"
+            }
+        ];
+
+        function loadPosts() {
+            const savedPosts = JSON.parse(localStorage.getItem('motopulse_posts')) || defaultPosts;
+            const feedList = document.getElementById('feedList');
+            feedList.innerHTML = '';
+
+            savedPosts.forEach(post => {
+                const article = document.createElement('article');
+                article.className = 'feed-card';
+                article.innerHTML = `
+                    <img src="${post.image}" alt="${post.title}">
+                    <div class="feed-content">
+                        <h4>${post.title}</h4>
+                        <div class="feed-meta">Posted by <strong>${post.name}</strong> • ${post.date} • <span style="color:#fbbf24;">${post.rating}</span></div>
+                        <p>${post.text}</p>
+                    </div>
+                `;
+                feedList.appendChild(article);
+            });
+        }
+
+        document.getElementById('reviewForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('riderName').value.trim();
+            const title = document.getElementById('gearTitle').value.trim();
+            const rating = document.getElementById('rating').value;
+            const text = document.getElementById('reviewText').value.trim();
+            const fileInput = document.getElementById('photoUpload');
+
+            const saveAndRender = (imageDataUrl) => {
+                const currentPosts = JSON.parse(localStorage.getItem('motopulse_posts')) || defaultPosts;
+                const newPost = {
+                    name: name,
+                    title: title,
+                    rating: rating,
+                    text: text,
+                    image: imageDataUrl,
+                    date: "Just now"
+                };
+                currentPosts.unshift(newPost);
+                localStorage.setItem('motopulse_posts', JSON.stringify(currentPosts));
+                loadPosts();
+                document.getElementById('reviewForm').reset();
+            };
+
+            if (fileInput.files && fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    saveAndRender(event.target.result);
+                };
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                // Fallback motorcycle photo if user submits without choosing a file
+                saveAndRender("https://images.unsplash.com/photo-1622185135505-2d795003994a?auto=format&fit=crop&w=600&q=80");
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', loadPosts);
+    </script>
+
+</body>
+</html>

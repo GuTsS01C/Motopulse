@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotoPulse | Bikes & Gear Reviews</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar" aria-label="Main Navigation">
+            <a href="index.html" class="logo">MOTO<span>PULSE</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="reviews.html" class="active">Bikes & Gear Reviews</a></li>
+                <li><a href="community.html">Rider Community</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1 class="section-title">Interactive <span>Reviews & Specs</span></h1>
+        <p style="color: var(--text-muted); margin-bottom: 20px;">Select a category below to filter motorcycle and protective gear reviews:</p>
+
+        <!-- Interactive Category Filter -->
+        <div class="filter-bar" role="group" aria-label="Review Category Filters">
+            <button class="filter-btn active" onclick="filterReviews('all', this)">All Reviews</button>
+            <button class="filter-btn" onclick="filterReviews('bikes', this)">Motorcycles</button>
+            <button class="filter-btn" onclick="filterReviews('helmets', this)">Helmets (HJC & Shoei)</button>
+            <button class="filter-btn" onclick="filterReviews('gear', this)">Apparel (Dainese & Alpinestars)</button>
+        </div>
+
+        <!-- Review Cards Grid -->
+        <div class="grid-3" id="reviews-grid">
+            <!-- Bike 1 -->
+            <article class="card review-item" data-category="bikes">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=800&q=80" alt="Honda CBR1000RR Fireblade">
+                    <span class="badge">Motorcycle</span>
+                </div>
+                <div class="card-body">
+                    <h3>Honda CBR1000RR Fireblade</h3>
+                    <div class="rating">★★★★★ 4.9 / 5.0</div>
+                    <p>Razor-sharp chassis balance, linear inline-four power delivery, and lightweight agility built for both canyon carving and track days.</p>
+                </div>
+            </article>
+
+            <!-- Helmet 1: HJC -->
+            <article class="card review-item" data-category="helmets">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1622185135505-2d795003994a?auto=format&fit=crop&w=800&q=80" alt="HJC RPHA 11 Pro Helmet">
+                    <span class="badge">Helmet</span>
+                </div>
+                <div class="card-body">
+                    <h3>HJC RPHA 11 Pro</h3>
+                    <div class="rating">★★★★★ 4.8 / 5.0</div>
+                    <p>Ultra-light P.I.M. Plus carbon-aramid shell with exceptional top-vent airflow and wide peripheral vision in a full racing tuck.</p>
+                </div>
+            </article>
+
+            <!-- Gear 1: Dainese -->
+            <article class="card review-item" data-category="gear">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=800&q=80" alt="Dainese Racing 4 Leather Jacket">
+                    <span class="badge">Jacket</span>
+                </div>
+                <div class="card-body">
+                    <h3>Dainese Racing 4 Leather Jacket</h3>
+                    <div class="rating">★★★★★ 4.9 / 5.0</div>
+                    <p>Constructed from premium Tutu cowhide leather with bi-axial S1 stretch fabric, aluminum shoulder sliders, and CE Level 2 armor.</p>
+                </div>
+            </article>
+
+            <!-- Helmet 2: Shoei -->
+            <article class="card review-item" data-category="helmets">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&w=800&q=80" alt="Shoei X-SPR Pro Helmet">
+                    <span class="badge">Helmet</span>
+                </div>
+                <div class="card-body">
+                    <h3>Shoei X-SPR Pro</h3>
+                    <div class="rating">★★★★★ 5.0 / 5.0</div>
+                    <p>FIM-homologated MotoGP-grade helmet engineered for zero lift above 250 km/h with an integrated cheek-pad cooling channel system.</p>
+                </div>
+            </article>
+
+            <!-- Gear 2: Alpinestars -->
+            <article class="card review-item" data-category="gear">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1609630875171-b1321377ee65?auto=format&fit=crop&w=800&q=80" alt="Alpinestars GP Pro R3 Gloves">
+                    <span class="badge">Gloves</span>
+                </div>
+                <div class="card-body">
+                    <h3>Alpinestars GP Pro R3 Gloves</h3>
+                    <div class="rating">★★★★☆ 4.7 / 5.0</div>
+                    <p>Full-gauntlet kangaroo leather palm gloves featuring Dynamic Friction Shield (DFS) knuckle armor and patented finger-bridge protection.</p>
+                </div>
+            </article>
+        </div>
+
+        <!-- Comparison Table -->
+        <section>
+            <h2 class="section-title">Technical <span>Comparison Table</span></h2>
+            <table class="specs-table">
+                <thead>
+                    <tr>
+                        <th>Model / Gear</th>
+                        <th>Category</th>
+                        <th>Key Material</th>
+                        <th>Safety / Performance Rating</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Honda CBR1000RR</td>
+                        <td>Superbike</td>
+                        <td>Aluminum Twin-Spar Frame</td>
+                        <td>999cc Inline-4 / 189 HP</td>
+                    </tr>
+                    <tr>
+                        <td>HJC RPHA 11 Pro</td>
+                        <td>Racing Helmet</td>
+                        <td>P.I.M. Plus Carbon-Glass</td>
+                        <td>ECE 22.05 & DOT Certified</td>
+                    </tr>
+                    <tr>
+                        <td>Shoei X-SPR Pro</td>
+                        <td>Racing Helmet</td>
+                        <td>AIM+ Multi-Composite Fiber</td>
+                        <td>FIM Racing & ECE 22.06</td>
+                    </tr>
+                    <tr>
+                        <td>Dainese Racing 4</td>
+                        <td>Leather Jacket</td>
+                        <td>Tutu Cowhide & S1 Fabric</td>
+                        <td>EN 17092 AA / Level 2 Armor</td>
+                    </tr>
+                    <tr>
+                        <td>Alpinestars GP Pro R3</td>
+                        <td>Racing Gloves</td>
+                        <td>Kangaroo & Cow Leather</td>
+                        <td>CE Level 2 KP Certified</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 MotoPulse — Designed by Talha | Contact: talhaseniz619@gmail.com</p>
+    </footer>
+
+    <script>
+        function filterReviews(category, btnElement) {
+            // Update active button style
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            if (btnElement) btnElement.classList.add('active');
+
+            // Filter cards
+            document.querySelectorAll('.review-item').forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Check URL parameter if user clicked a category button from Home page
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const cat = params.get('cat');
+            if (cat) {
+                const targetBtn = Array.from(document.querySelectorAll('.filter-btn'))
+                    .find(b => b.getAttribute('onclick').includes(`'${cat}'`));
+                filterReviews(cat, targetBtn);
+            }
+        });
+    </script>
+
+</body>
+</html>
